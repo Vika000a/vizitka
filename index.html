@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алина — мастер маникюра</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">Мастер маникюра · Москва</p>
+    <h1>Алина</h1>
+    <p class="hero-text">Делаю аккуратный маникюр и покрытие, которое радует глаз. Чисто, бережно и с вниманием к деталям.</p>
+    <a href="#contact" class="btn">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="about">
+    <div class="container">
+      <h2>Обо мне</h2>
+      <p>Работаю в маникюрной сфере уже 4 года. Люблю естественную красоту и аккуратные формы. Использую стерильные инструменты и качественные материалы — для меня важно, чтобы после процедуры руки выглядели ухоженно и чувствовали себя комфортно.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <h2>Услуги и цены</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Маникюр без покрытия</h3>
+          <p>Аппаратный или комбинированный маникюр, обработка кутикулы.</p>
+          <span class="price">1 200 ₽</span>
+        </div>
+        <div class="card">
+          <h3>Маникюр + гель-лак</h3>
+          <p>Маникюр с однотонным покрытием любого оттенка.</p>
+          <span class="price">1 800 ₽</span>
+        </div>
+        <div class="card">
+          <h3>Дизайн</h3>
+          <p>Френч, слайдеры, роспись, втирка — по желанию.</p>
+          <span class="price">от 2 200 ₽</span>
+        </div>
+        <div class="card">
+          <h3>Педикюр</h3>
+          <p>Аккуратная обработка и покрытие.</p>
+          <span class="price">2 000 ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сначала идут работы отдельной секцией -->
+  <section class="section" id="works">
+    <div class="container">
+      <span class="label">03 — Работы</span>
+      <h2>Мои работы</h2>
+      <div class="works-grid">
+        <figure class="work-item">
+          <img src="images/1.jpg" alt="Маникюр 1">
+        </figure>
+        <figure class="work-item">
+          <img src="images/2.jpg" alt="Маникюр 2">
+        </figure>
+        <figure class="work-item">
+          <img src="images/3.jpg" alt="Маникюр 3">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Потом — подход/преимущества -->
+  <section class="section" id="advantages">
+    <div class="container">
+      <span class="label">04 — Подход</span>
+      <h2>Почему ко мне возвращаются</h2>
+      <ul class="advantages-list">
+        <li>Стерильные инструменты и одноразовые материалы</li>
+        <li>Только качественные покрытия и безопасная техника</li>
+        <li>Нежное отношение к ногтям — без травм и спешки</li>
+        <li>Уютная атмосфера и запись без задержек</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-contact" id="contact">
+    <div class="container">
+      <span class="label">05 — Запись</span>
+      <h2>Записаться</h2>
+      <p>Напиши мне в Telegram или на почту — подберём удобное время.</p>
+      <div class="contact-buttons">
+        <a href="https://t.me/alina_nails" target="_blank" class="btn">Написать в Telegram</a>
+        <a href="mailto:alina@example.com" class="btn btn-outline">Написать на почту</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 Алина · мастер маникюра</p>
+  </div>
+</footer>
+
+<!-- Лайтбокс -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightbox-close">×</span>
+  <img src="" alt="" id="lightbox-img">
+</div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('.work-item img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('active');
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('active');
+    }
+  });
+</script>
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightbox-close">×</span>
+  <img src="" alt="" id="lightbox-img">
+</div>
+</body>
+</html>
